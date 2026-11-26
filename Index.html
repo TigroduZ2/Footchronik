@@ -1,0 +1,518 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footchronik · Suivi de carrières EA FC</title><style>
+/* ===== Footchronik · feuille de style unique ===== */
+:root{
+  --bg:#f4f8f5;--surface:#fff;--ink:#14271b;--text:#52665a;--muted:#66776d;
+  --border:#dce7df;--border-strong:#cbdcd1;
+  --green-900:#0e3c28;--green-700:#166534;--green-600:#15803d;--green-100:#e8f4eb;
+  --win-bg:#e2f5e8;--win:#116e39;--draw-bg:#fff3d6;--draw:#865600;--loss-bg:#fce7e7;--loss:#9e2929;
+  --radius:16px;--shadow:0 3px 14px #143c2210;
+  color-scheme:light;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:#152019;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 80px}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #21a35b;outline-offset:3px}
+.hidden,[hidden]{display:none!important}
+
+/* En-tête */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-.04em;color:#152019}
+.logo span{color:var(--green-600)}
+.sub,footer,.edit-note{color:var(--muted)}
+.edit-note{font-size:12px}
+.pill{border:1px solid #b9d8c4;border-radius:30px;padding:8px 12px;color:var(--green-700);background:#eaf7ed;font-size:12px}
+
+/* Héros et stats */
+.hero{position:relative;overflow:hidden;padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(120deg,var(--green-900),#176b43);box-shadow:0 12px 30px #144d3024}
+.hero:after{content:'';position:absolute;right:-50px;top:-95px;width:260px;height:260px;border:38px solid #ffffff12;border-radius:50%;pointer-events:none}
+.hero .sub{color:#fff;letter-spacing:.16em;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(25px,5vw,43px);letter-spacing:-.045em;margin:8px 0;color:#fff}
+.hero p{max-width:680px;color:#fff;opacity:.9;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 12px}
+.stat,.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px 15px;box-shadow:var(--shadow);color:var(--ink)}
+.stat strong{display:block;font-size:clamp(23px,3vw,31px);letter-spacing:-.04em;color:var(--ink)}
+.stat small{color:var(--text)}
+
+/* Raccourcis */
+.site-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 20px}
+.site-shortcuts a,.site-shortcuts button{border:1px solid #d5e5db;border-radius:12px;padding:12px 15px;background:#fff;color:#155d36;font-weight:750;font-size:14px;text-decoration:none}
+.site-shortcuts a:hover,.site-shortcuts button:hover{background:var(--green-100)}
+
+/* Sélecteurs de mois */
+.sectiontitle{font-size:21px;letter-spacing:-.03em;margin:22px 0 14px;color:var(--ink)}
+.monthpicker,select,input,textarea{background:#fff;color:#17241b;border:1px solid var(--border-strong);border-radius:11px}
+.monthpicker{display:block;width:100%;min-height:44px;padding:12px 14px;font-weight:700;margin:6px 0 12px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+.tab{white-space:nowrap;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#17241b;border:1px solid var(--border-strong)}
+.tab.active{background:#147d40;border-color:#147d40;color:#fff}
+
+/* Boutons d'édition */
+.editorbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:15px 0}
+.editorbar button,.editbtn,.manage-section button,.fc-mainbtn{min-height:42px;padding:10px 13px;border-radius:11px;border:1px solid var(--green-700);background:var(--green-700);color:#fff;font-weight:700}
+.editorbar button:hover,.editbtn:hover,.manage-section button:hover{background:#0d4c2b}
+
+/* Fil de saison */
+.news{display:block;max-width:760px;margin:auto}
+.feeditem{margin:0 0 20px}
+.feedcontrols{display:flex;justify-content:space-between;align-items:center;padding:0 3px 8px;color:#365744;font-size:12px;font-weight:800}
+.feedcontrols button{min-width:36px;padding:6px 10px;border-radius:8px;background:var(--green-100);color:var(--green-700);border:1px solid #c7e4d1}
+.feedcontrols button:disabled{opacity:.4;cursor:default}
+.match,.article{background:var(--surface);border:1px solid var(--border);border-radius:19px;box-shadow:var(--shadow);overflow:hidden;color:var(--ink)}
+.match{padding:19px}.match[open]{border-color:#58aa7a}
+.match summary{cursor:pointer;list-style:none}.match summary::-webkit-details-marker{display:none}
+.matchhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.date{font-size:12px;color:var(--text)}
+.tag{font-size:12px;font-weight:700;border-radius:8px;padding:6px 9px;background:var(--green-100);color:var(--green-700)}
+.win{background:var(--win-bg);color:var(--win)}.draw{background:var(--draw-bg);color:var(--draw)}.loss{background:var(--loss-bg);color:var(--loss)}
+.score{font-size:25px;font-weight:900;margin:9px 0 4px;color:var(--ink)}
+.matchscorecard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:12px;margin:15px 0;padding:19px 12px;background:#f7fbf8;border:1px solid #e1eae4;border-radius:15px}
+.matchscorecard .team{font-weight:700;font-size:15px}.matchscorecard .crest{font-size:32px}
+.matchscorecard .num{font-size:clamp(26px,6vw,48px);font-weight:800;letter-spacing:-.06em;color:#102a1b}
+.openhint{color:#187c44;font-size:13px;margin-top:8px}
+.matchdetails{border-top:1px solid #e1eae4;margin-top:17px;padding-top:15px;line-height:1.7;color:var(--text)}
+.matchdetails h3{margin:17px 0 7px;color:var(--ink)}.matchdetails p{margin:6px 0 12px}
+.motm{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin:12px 0 18px;background:#eaf7ee;border:1px solid #b7dec3;border-radius:12px}
+.motm span{font-size:11px;font-weight:850;letter-spacing:.08em;color:#146c37}.motm strong{font-size:18px;color:#102b1b}
+.match-action-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;margin-top:22px}
+.match-action-row .editbtn{width:100%;margin:0;font-size:13px;line-height:1.3;white-space:normal}
+.match-action-row .match-delete{grid-column:1/-1;background:#fff;border-color:#efcaca;color:#a52a2a}
+.match-action-row .match-delete:hover{background:#fff0f0}
+.article img{display:block;width:100%;max-height:300px;object-fit:cover}
+.articlebody{padding:21px}.articlebody h3{margin:7px 0;font-size:20px;line-height:1.3;color:var(--ink)}
+.articlebody p{white-space:pre-wrap;color:var(--text)}
+.articledate{font-size:12px;color:#187c44}
+.award-card{border-left:4px solid #16a34a}
+.empty{padding:25px;border:1px dashed #9cc9aa;border-radius:14px;color:var(--text)}
+
+/* Buteurs et infirmerie */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.two .panel{min-width:0}
+.panel h3{margin:0 0 12px;color:var(--ink)}
+ul{padding-left:19px;line-height:1.9;color:var(--text)}
+ol.scorers,.scorers{list-style:none;padding:0;margin:14px 0}
+.scorer{display:grid;grid-template-columns:minmax(130px,1fr) minmax(55px,100px) 25px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e1eae4;font-size:14px;color:var(--text)}
+.scorer-name b{color:#167b43;margin-right:5px}
+.scorer-track{height:7px;background:#e1ede5;border-radius:8px;overflow:hidden}
+.scorer-track span{display:block;height:100%;background:#1b9651;border-radius:8px}
+.scorer strong{text-align:right;color:var(--text)}
+footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--border);font-size:13px}
+
+/* Gestion du club */
+.manager{margin:30px 0 18px;padding:0;overflow:hidden}
+.manager>details>summary{cursor:pointer;list-style:none;padding:20px;font-size:18px;font-weight:800}
+.manager>details>summary::-webkit-details-marker{display:none}
+.manager>details>summary small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.manager>details[open]>summary{border-bottom:1px solid var(--border)}
+.manager .edit-note{padding:0 18px}
+#managerContent{padding:10px 18px 20px}
+.manage-section{margin:10px 0;padding:0;background:#fff;border:1px solid var(--border);border-radius:14px}
+.manage-section>summary{cursor:pointer;list-style:none;padding:15px 16px;font-weight:750}
+.manage-section>summary::-webkit-details-marker{display:none}
+.manage-section>summary:after{content:'＋';float:right;color:var(--green-600)}
+.manage-section[open]>summary:after{content:'−'}
+.manage-section>div,.manage-section>button{margin:10px 15px}
+.manage-section .manage-stats{margin:12px 15px}
+.manage-section input,.manage-section textarea{width:100%;padding:11px}
+.manage-record{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e1eae4}
+.manage-record small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.manage-record button{margin:3px;padding:9px!important}
+.manage-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.manage-stats label{font-size:12px;color:var(--muted)}
+.manage-stats input{display:block;width:100%;margin-top:5px;padding:9px}
+
+/* Fenêtre d'édition */
+.editor-dialog{width:min(94vw,620px);max-height:90vh;overflow:auto;padding:22px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #0006}
+.editor-dialog::backdrop{background:#0b2117aa}
+.editor-dialog label{display:block;margin:10px 0 5px;font-weight:700;font-size:14px}
+.editor-dialog input,.editor-dialog textarea,.editor-dialog select{display:block;width:100%;min-height:44px;padding:11px}
+.editor-dialog textarea{min-height:110px}
+.editor-dialog .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.editor-dialog button{padding:11px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--green-100);color:#19452b;font-weight:700}
+.editor-dialog #saveEdit{background:var(--green-700);border-color:var(--green-700);color:#fff}
+
+/* Accueil des carrières */
+#fc-home{position:fixed;inset:0;z-index:500;overflow:auto;padding:28px 16px;background:var(--bg);color:var(--ink)}
+.fc-shell{max-width:950px;margin:auto}
+.fc-brand{font-size:clamp(35px,8vw,60px);font-weight:950;letter-spacing:-2px;margin:32px 0 6px;color:#15241a}
+.fc-brand span{color:var(--green-600)}
+.fc-intro{color:var(--muted);margin-bottom:32px}
+.fc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fc-card{display:flex;flex-direction:column;gap:12px;min-height:180px;padding:24px;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 5px 22px #143c2212}
+.fc-card h3{margin:0;font-size:23px}.fc-card p{margin:0;flex:1;color:#607469}
+.fc-card button{padding:12px 16px;border:0;border-radius:12px;font-weight:800;background:#16743e;color:#fff}
+.fc-card .fc-delete{background:#fff;color:#b42331;border:1px solid #f0c3c6}
+.fc-add{align-items:center;justify-content:center;text-align:center;border:2px dashed #9cc9aa}.fc-add button{width:100%}
+.fc-topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid #d9e7dc;box-shadow:0 2px 8px #132f1a0d}
+.fc-topbar strong{font-size:18px}
+.fc-topbar button{padding:10px 14px;border-radius:10px;background:#e9f5ed;color:#146534;border:1px solid #c7e1d0}
+
+/* Mercato */
+.mercato-panel{margin:28px 0;padding:22px;border:1px solid #d5e5db;border-radius:20px;background:#fff;color:#15291c;box-shadow:0 6px 24px #102f1710}
+.mercato-header h2{margin:4px 0;font-size:26px}.mercato-header p{margin:0 0 16px;color:#627369}
+.mercato-eyebrow{font-size:11px;letter-spacing:.1em;color:#238047;font-weight:800}
+.mercato-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#eff5f0;padding:5px;border-radius:13px;margin:12px 0 16px}
+.mercato-switch button{border:0;border-radius:10px;padding:12px 6px;font-weight:800;background:transparent;color:#365542}
+.mercato-switch button.active{background:#176534;color:#fff;box-shadow:0 2px 6px #0001}
+.mercato-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px}
+.mercato-actions button{background:#176534;color:#fff;border:0;border-radius:11px;padding:13px 10px;min-height:46px;font-weight:750}
+.mercato-list{display:grid;gap:10px}
+.mercato-deal{border:1px solid #dce8df;border-radius:14px;padding:15px;background:#fbfdfb}
+.mercato-deal-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mercato-type{font-size:11px;font-weight:850;padding:5px 8px;border-radius:6px}
+.mercato-type.arrival{background:#e2f5e8;color:#146336}.mercato-type.departure{background:#fff0df;color:#965414}
+.mercato-deal-top strong{font-size:17px}
+.mercato-route{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0;color:#43594b}
+.mercato-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.mercato-bottom button{border:1px solid #c8dccc;background:#fff;color:#245436;border-radius:8px;padding:8px 11px;margin-left:4px}
+.mercato-bottom .mercato-delete{color:#aa3838;border-color:#f0d7d7}
+.mercato-empty{color:#617569;padding:18px;text-align:center;border:1px dashed #cbded0;border-radius:12px}
+.mercato-dialog{width:min(92vw,480px);padding:24px;border:1px solid #d2e3d6;border-radius:18px;background:#fff;color:#15291c;box-shadow:0 25px 80px #0005}
+.mercato-dialog::backdrop{background:#0b2117aa}
+.mercato-dialog form{display:grid;gap:13px}.mercato-dialog h2{margin:0 0 5px}
+.mercato-dialog label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.mercato-dialog input{width:100%;padding:12px;font-size:16px;border:1px solid #bbd2c2;border-radius:10px}
+.mercato-form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.mercato-form-actions button{border:1px solid #c6d8cb;border-radius:10px;padding:12px;background:#edf4ef;color:#19452b;font-weight:800}
+.mercato-form-actions button[type=submit]{background:#176534;color:#fff;border-color:#176534}
+#mercato{display:none}
+body.mercato-page #mercato{display:block;margin-top:18px}
+body.mercato-page .wrap> :not(.site-shortcuts):not(#mercato){display:none!important}
+body.mercato-page #openMercato,body:not(.mercato-page) #openFeed{background:#176534;color:#fff;border-color:#176534}
+
+/* Grand écran */
+@media(min-width:650px){.match-action-row{grid-template-columns:1fr 1.4fr 1fr}.match-action-row .match-delete{grid-column:auto}}
+/* Mobile */
+@media(max-width:650px){
+  .wrap{padding:12px 12px 60px}header{align-items:flex-start}.pill{font-size:10px}
+  .hero{padding:22px}.hero:after{right:-145px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:13px 10px}.stat strong{font-size:23px}.stat small{font-size:11px}
+  .two{grid-template-columns:1fr;gap:12px}
+  .match{padding:13px}.matchscorecard{padding:15px 7px;gap:5px}.matchscorecard .team{font-size:12px}.matchscorecard .num{font-size:32px}
+  .articlebody{padding:16px}.editorbar button{flex:1 1 auto}.manager>details>summary{padding:17px}
+  .manage-stats{grid-template-columns:repeat(2,1fr)}.manage-record{align-items:flex-start;flex-direction:column}
+  .site-shortcuts button{flex:1;min-width:120px}.fc-topbar strong{font-size:15px}
+}
+@media(max-width:390px){.mercato-actions{grid-template-columns:1fr}.mercato-panel{padding:15px}.mercato-bottom{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head><body><div class="wrap"><header><div><div class="logo">FOOT<span>CHRONIK</span></div><div class="sub">Entraîneur · Club</div></div><div class="pill">⚽ Ton journal de carrière</div></header><section class="hero"><div class="sub">TABLEAU DE BORD</div><h1>Bienvenue ⚽</h1><p>Construis ta carrière : matchs, actualités, infirmerie et mercato.</p></section><section class="stats"><div class="stat"><strong>0</strong><small>Points en championnat</small></div><div class="stat"><strong>0 · 0 · 0</strong><small>Victoires · Nuls · Défaites</small></div><div class="stat"><strong>0</strong><small>Buts marqués</small></div><div class="stat"><strong>0</strong><small>Buts encaissés</small></div></section><h2 class="sectiontitle">📅 Choisir un mois</h2><label for="monthpicker" class="sub">Sélectionne le mois :</label><select id="monthpicker" class="monthpicker" aria-label="Choisir un mois"></select><nav class="tabs" aria-label="Mois de la saison" id="tabs"></nav><div id="content"></div><section class="two"><div class="panel"><h3>🏆 Buteurs</h3><p class="sub" id="scorersContext">Classement des buteurs de la carrière</p><ol class="scorers"></ol><p class="sub">Classement interne du club. Joueurs à égalité de buts affichés à la suite.</p></div><div class="panel"><h3>🏥 Infirmerie · durées annoncées</h3><ul></ul><h3>🌍 Sélections</h3><ul></ul></div></section><footer>Footchronik · Suivi de carrières EA FC. Chaque carrière possède ses propres données.</footer></div><script>
+(function(){
+const K='footchronik-careers-v4-clean',A='footchronik-active-v4-clean',O='footchronik-editor-v4-clean';
+let p;try{p=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+if(!Array.isArray(p)){p=[];localStorage.setItem(K,JSON.stringify(p))}
+let id=localStorage.getItem(A)||'';if(!p.some(x=>x.id===id))id=p[0]?.id||'';localStorage.setItem(A,id);
+const entry=p.find(x=>x.id===id);if(entry?.data)localStorage.setItem(O,entry.data);else localStorage.removeItem(O);
+})();
+</script><script>
+function seasonMonths(y){return Array.from({length:12},(_,i)=>{const d=new Date(y,6+i,1),id=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return [id,new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(d)]})}
+const defaultYear=new Date().getFullYear();let months=seasonMonths(defaultYear);
+let matches=[];
+let selected='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let render;
+</script><dialog id="editDialog" class="editor-dialog"><form id="editForm" method="dialog"><h2 id="editTitle">Éditer</h2><div id="editFields"></div><div class="actions"><button type="button" id="saveEdit">Enregistrer</button><button type="button" onclick="document.getElementById('editDialog').close()">Annuler</button></div></form></dialog>
+<script>
+// Éditeur autonome : les modifications sont enregistrées sur cet appareil.
+const STORE='footchronik-editor-v4-clean';let activeSection='matchs';let editing=null;
+const initialNews=[];
+let customNews=initialNews.map(x=>({...x}));let matchEdits={};let seasons=[defaultYear+'-'+(defaultYear+1)];let selectedSeason=seasons[0];let feedOrders={};let clubData={};let seasonData={};let monthlyAwards={};let mercatoDeals={};
+try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved){customNews=saved.news||customNews;matchEdits=saved.matchEdits||{};if(Array.isArray(saved.months))months=saved.months;if(Array.isArray(saved.seasons))seasons=saved.seasons;if(saved.feedOrders)feedOrders=saved.feedOrders;if(saved.clubData)clubData=saved.clubData;if(saved.seasonData)seasonData=saved.seasonData;selectedSeason=saved.selectedSeason||seasons[0];if(saved.monthlyAwards)monthlyAwards=saved.monthlyAwards;if(saved.mercatoDeals)mercatoDeals=saved.mercatoDeals;if(Array.isArray(saved.matches))matches=saved.matches}}catch(e){}
+function persist(){try{seasonData[selectedSeason]=clubData;localStorage.setItem(STORE,JSON.stringify({news:customNews,matchEdits,months,seasons,feedOrders,clubData,seasonData,selectedSeason,matches,monthlyAwards,mercatoDeals}));const all=JSON.parse(localStorage.getItem('footchronik-careers-v4-clean')||'[]');const current=all.find(p=>p.id===localStorage.getItem('footchronik-active-v4-clean'));if(current){current.data=localStorage.getItem(STORE);localStorage.setItem('footchronik-careers-v4-clean',JSON.stringify(all))}return true}catch(e){alert('Stockage saturé : exporte une sauvegarde, ou utilise une image moins lourde.');return false}}
+function effectiveMatch(i){return {...matches[i],...(matchEdits[i]||{})}}
+function newsCard(a){return `<article class="article">${a.image?`<img alt="Illustration de l’actualité" src="${esc(a.image)}">`:''}<div class="articlebody"><div class="articledate">${esc(a.date)} · ${esc(a.category)}</div><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><button class="editbtn" data-news="${esc(a.id)}">✏️ Modifier l'actu</button></div></article>`}
+render=function(){
+ const seasonPicker=document.getElementById('seasonPicker');
+ if(seasonPicker){seasonPicker.innerHTML=seasons.map(id=>`<option value="${id}" ${id===selectedSeason?'selected':''}>Saison ${id.replace('-','/').replace(/20(\d\d)$/, '$1')}</option>`).join('');seasonPicker.onchange=()=>{switchSeason(seasonPicker.value);const opts=months.filter(x=>seasonOf(x[0])===selectedSeason);selected=opts[0]?.[0]||'';persist();render();renderClub();showManager()}}
+ const visibleMonths=months.filter(x=>seasonOf(x[0])===selectedSeason);
+ if(!visibleMonths.some(x=>x[0]===selected))selected=visibleMonths[0]?.[0]||'';
+ const picker=document.getElementById('monthpicker');picker.innerHTML=visibleMonths.map(([id,label])=>`<option value="${id}" ${id===selected?'selected':''}>${label}</option>`).join('');picker.onchange=()=>{selected=picker.value;render()};
+ document.getElementById('tabs').innerHTML=visibleMonths.map(([id,label])=>`<button type="button" class="tab ${id===selected?'active':''}" data-month="${id}">${label}</button>`).join('');document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{selected=b.dataset.month;render()});
+ const ids=matches.map((m,i)=>i).filter(i=>effectiveMatch(i).m===selected),label=months.find(x=>x[0]===selected)?.[1]||'Ce mois';
+ const news=customNews.filter(a=>a.m===selected);
+ const items=[...ids.map(i=>({key:'match:'+i,type:'match',i})),...news.map(a=>({key:'news:'+a.id,type:'news',a})),...(monthlyAwards[selected]?[{key:'award:'+selected,type:'award',award:monthlyAwards[selected]}]:[])];
+ const prior=feedOrders[selected]||[];
+ items.sort((a,b)=>{
+  const ai=prior.indexOf(a.key),bi=prior.indexOf(b.key);
+  if(ai>=0&&bi>=0)return ai-bi;
+  if(ai>=0)return -1;
+  if(bi>=0)return 1;
+  return a.type==='match'&&b.type==='match'?a.i-b.i:a.type==='match'?-1:1;
+ });
+ const matchCard=i=>{const m=effectiveMatch(i),score=m.t.match(/^(.*?)\s(\d+)-(\d+)\s(.*?)$/);return `<details class="match"><summary><div class="matchhead"><span class="date">${esc(m.d)}</span><span class="tag ${m.r}">${m.r==='win'?'VICTOIRE':m.r==='draw'?'NUL':'DÉFAITE'}</span></div>${score?`<div class="matchscorecard"><div class="team"><div class="crest">⚽</div>${esc(score[1])}</div><div class="num">${score[2]} - ${score[3]}</div><div class="team"><div class="crest">⚽</div>${esc(score[4])}</div></div>`:`<div class="score">${esc(m.t)}</div>`}<div class="openhint">📖 Voir tous les temps forts ▾</div></summary><div class="matchdetails">${m.motm?`<div class="motm"><span>⭐ HOMME DU MATCH</span><strong>${esc(m.motm)}</strong></div>`:''}${m.parts.map(([h,b])=>`<h3>${esc(h)}</h3><p>${esc(b)}</p>`).join('')}<div class="match-action-row"><button type="button" class="editbtn" data-match="${i}">✏️ Modifier</button><button type="button" class="editbtn" data-motm="${i}">⭐ Homme du match</button><button type="button" class="editbtn match-delete" data-delete-match="${i}">🗑️ Supprimer</button></div></div></details>`};
+ const content=`<h2 class="sectiontitle">📱 Fil de saison · ${label}</h2><p class="edit-note">Matchs et actualités dans un seul fil. Utilise ↑ et ↓ pour placer chaque événement dans le bon ordre.</p><div class="editorbar"><button id="addNews">＋ Ajouter une actualité avec image</button><button id="addMatch">＋ Ajouter un match</button><button id="awardQuick">🏆 Joueur du mois</button></div>`+(items.length?`<div class="news">${items.map((item,index)=>`<div class="feeditem"><div class="feedcontrols"><span>${item.type==='match'?'⚽ MATCH':item.type==='award'?'🏆 DISTINCTION':'📰 ACTUALITÉ'}</span><div><button data-move="${index}" data-dir="-1" ${index===0?'disabled':''} aria-label="Déplacer vers le haut">↑</button><button data-move="${index}" data-dir="1" ${index===items.length-1?'disabled':''} aria-label="Déplacer vers le bas">↓</button></div></div>${item.type==='match'?matchCard(item.i):item.type==='award'?`<article class="article award-card">${item.award.image?`<img src="${esc(item.award.image)}" alt="Illustration du joueur du mois">`:''}<div class="articlebody"><div class="articledate">🏆 JOUEUR DU MOIS DU CLUB · ${esc(label)}</div><h3>${esc(item.award.player)}</h3><p>Élu par les supporters de ${esc(activeCareerName())}.</p>${item.award.note?`<p>${esc(item.award.note)}</p>`:''}<button class="editbtn" id="editAwardFeed">✏️ Modifier cette distinction</button></div></article>`:newsCard(item.a)}</div>`).join('')}</div>`:'<div class="empty">Aucun événement pour ce mois. Ajoute une actualité ou un match.</div>');
+ document.getElementById('content').innerHTML=content;
+ document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+  const from=Number(b.dataset.move),to=from+Number(b.dataset.dir);
+  if(to<0||to>=items.length)return;
+  const keys=items.map(x=>x.key);[keys[from],keys[to]]=[keys[to],keys[from]];
+  feedOrders[selected]=keys;persist();render();
+ });
+ document.querySelectorAll('[data-motm]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.motm),m=effectiveMatch(i);const name=prompt('Homme du match (joueur de ton club ou adverse) :',m.motm||'');if(name===null)return;matchEdits[i]={...m,motm:name.trim()};persist();render()});document.getElementById('editAwardFeed')?.addEventListener('click',editMonthlyAward);document.getElementById('awardQuick')?.addEventListener('click',editMonthlyAward);
+ document.getElementById('addNews')?.addEventListener('click',()=>editNews(null));document.getElementById('addMatch')?.addEventListener('click',()=>editMatch(-1));
+ document.querySelectorAll('[data-news]').forEach(b=>b.onclick=()=>editNews(b.dataset.news));
+ document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>editMatch(Number(b.dataset.match)));document.querySelectorAll('[data-delete-match]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.deleteMatch);if(confirm('Supprimer ce match ?')){matches=matches.map((_,j)=>effectiveMatch(j));matches.splice(i,1);matchEdits={};feedOrders={};persist();render()}});
+};
+const dialog=document.getElementById('editDialog');
+function editNews(id){const a=id?customNews.find(x=>x.id===id):{id:'n'+Date.now(),m:selected,date:'',category:'Actualité',title:'',body:'',image:''};editing={type:'news',id:a.id};document.getElementById('editTitle').textContent=id?'Modifier l’actualité':'Nouvelle actualité';document.getElementById('editFields').innerHTML=`<label>Titre<input id="nTitle" value="${esc(a.title)}"></label><label>Date ou position dans la chronologie<input id="nDate" value="${esc(a.date)}" placeholder="Ex : Entre J9 et J10"></label><label>Catégorie<input id="nCat" value="${esc(a.category)}"></label><label>Texte complet<textarea id="nBody">${esc(a.body)}</textarea></label><label>Choisir une image depuis le téléphone<input type="file" id="nImage" accept="image/*"></label><p class="edit-note">Les images sont conservées sur cet appareil. Pour les partager sur un autre appareil, exporte la sauvegarde.</p>${id?'<button type="button" id="deleteNews">Supprimer cette actu</button>':''}`;dialog.showModal();document.getElementById('deleteNews')?.addEventListener('click',()=>{if(confirm('Supprimer cette actualité ?')){customNews=customNews.filter(x=>x.id!==id);persist();dialog.close();render()}})}
+function editMatch(i){const m=i<0?{m:selected,t:activeCareerName()+' 0-0 Adversaire',d:'Journée / date',r:'draw',parts:[]}:effectiveMatch(i);editing={type:'match',i};document.getElementById('editTitle').textContent='Modifier '+m.t;document.getElementById('editFields').innerHTML=`<label>Intitulé et score<input id="mScore" value="${esc(m.t)}"></label><label>Journée / date<input id="mDate" value="${esc(m.d)}"></label><label>Résultat<select id="mResult"><option value="win" ${m.r==='win'?'selected':''}>Victoire</option><option value="draw" ${m.r==='draw'?'selected':''}>Nul</option><option value="loss" ${m.r==='loss'?'selected':''}>Défaite</option></select></label><label>Mois<select id="mMonth">${months.map(([id,label])=>`<option value="${id}" ${id===m.m?'selected':''}>${esc(label)}</option>`).join('')}</select></label><label>Temps forts : une ligne par événement, au format Minute | Description<textarea id="mEvents" style="min-height:250px">${esc(m.parts.map(([h,b])=>h+' | '+b).join('\n'))}</textarea></label><p class="edit-note">Exemple : 72e minute | Un joueur marque sur une passe décisive.</p>`;dialog.showModal()}
+document.getElementById('saveEdit').onclick=async()=>{if(!editing)return;if(editing.type==='news'){
+ const old=customNews.find(x=>x.id===editing.id);let image=old?.image||'';const f=document.getElementById('nImage').files[0];if(f){if(f.size>1500000){alert('Choisis une image de moins de 1,5 Mo pour éviter de saturer le stockage.');return}image=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+ const a={id:editing.id,m:old?.m||selected,title:document.getElementById('nTitle').value,date:document.getElementById('nDate').value,category:document.getElementById('nCat').value,body:document.getElementById('nBody').value,image};if(old)Object.assign(old,a);else customNews.push(a);
+ }else{const i=editing.i;const updated={...(i>=0?effectiveMatch(i):{}),m:document.getElementById('mMonth').value,r:document.getElementById('mResult').value,t:document.getElementById('mScore').value,d:document.getElementById('mDate').value,parts:document.getElementById('mEvents').value.split('\n').filter(Boolean).map(line=>{const ix=line.indexOf('|');return ix<0?['Temps fort',line.trim()]:[line.slice(0,ix).trim(),line.slice(ix+1).trim()]})};if(i<0){matches.push(updated)}else{matchEdits[i]=updated}}
+ persist();dialog.close();render()};
+function downloadFile(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function seasonOf(month){const [year,mo]=month.split('-').map(Number);const start=mo>=7?year:year-1;return `${start}-${start+1}`}
+function addMonth(){
+ const raw=prompt('Nouveau mois (format AAAA-MM, exemple 2028-06) :');
+ if(raw===null)return;
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw)){alert('Format attendu : AAAA-MM');return}
+ if(months.some(x=>x[0]===raw)){switchSeason(seasonOf(raw));selected=raw;render();return}
+ const [y,m]=raw.split('-').map(Number);
+ const label=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(new Date(y,m-1,1));
+ const season=seasonOf(raw);
+ if(!seasons.includes(season))seasons.push(season);
+ seasons.sort();months.push([raw,label.charAt(0).toUpperCase()+label.slice(1)]);months.sort((a,b)=>a[0].localeCompare(b[0]));
+ switchSeason(season);selected=raw;persist();render();renderClub();
+}
+function addSeason(){
+ const raw=prompt('Année de début de saison (exemple : 2028) :');
+ if(raw===null)return;
+ if(!/^20\d{2}$/.test(raw)){alert('Entre une année à quatre chiffres, exemple 2028');return}
+ const y=Number(raw),season=`${y}-${y+1}`;
+ if(!seasons.includes(season)){seasons.push(season);seasons.sort()} for(const m of seasonMonths(y))if(!months.some(x=>x[0]===m[0]))months.push(m);months.sort((a,b)=>a[0].localeCompare(b[0]));
+ switchSeason(season);const existing=months.filter(x=>seasonOf(x[0])===season);selected=existing[0]?.[0]||'';
+ persist();render();renderClub();
+ alert(`Saison ${y}/${String(y+1).slice(-2)} créée avec ses douze mois.`);
+}
+const seasonToolbar=document.createElement('div');seasonToolbar.className='editorbar';seasonToolbar.innerHTML='<label style="flex:1;min-width:170px">🏆 Saison<select id="seasonPicker" class="monthpicker" style="display:block;width:100%"></select></label><button id="addSeason">＋ Ajouter une saison</button><button id="addMonth">＋ Ajouter un mois</button>';
+document.getElementById('monthpicker').parentElement.before(seasonToolbar);
+document.getElementById('addSeason').onclick=addSeason;
+document.getElementById('addMonth').onclick=addMonth;
+const defaultClubData={
+ stats:{points:'0',wins:'0',draws:'0',losses:'0',goalsFor:'0',goalsAgainst:'0'},
+ injuries:[],squad:[],transfers:[],contracts:[],selections:[],scorers:[],club:[]
+};
+for(const [k,v] of Object.entries(defaultClubData))if(!clubData[k])clubData[k]=structuredClone(v);
+function switchSeason(next){seasonData[selectedSeason]=clubData;selectedSeason=next;clubData=seasonData[next]||structuredClone(defaultClubData);showManager()}
+const sectionNames={injuries:'🏥 Infirmerie',squad:'👥 Effectif',contracts:'📝 Contrats',selections:'🌍 Sélections',scorers:'⚽ Buteurs',club:'🏟️ Club'};
+const manager=document.createElement('section');manager.id='manager';manager.className='manager panel';manager.innerHTML='<details id="managerToggle"><summary>⚙️ Gestion du club <small>Modifier toutes les rubriques</small></summary><p class="edit-note">Ton espace administrateur. Les changements sont enregistrés sur cet appareil.</p><div id="managerContent"></div></details>';
+document.getElementById('content').before(manager);
+function activeCareerName(){try{const p=JSON.parse(localStorage.getItem('footchronik-careers-v4-clean')||'[]').find(x=>x.id===localStorage.getItem('footchronik-active-v4-clean'));return p?.name||'Club'}catch(e){return 'Club'}}
+function renderClub(){
+ const context=document.getElementById('scorersContext');if(context)context.textContent=activeCareerName()+' · Saison '+selectedSeason.replace('-', '/');
+ const d=clubData.stats;
+ const statEls=document.querySelectorAll('.stats .stat strong');
+ [d.points,`${d.wins} · ${d.draws} · ${d.losses}`,d.goalsFor,d.goalsAgainst].forEach((v,i)=>{if(statEls[i])statEls[i].textContent=v});
+ const panels=document.querySelectorAll('.two .panel');
+ if(panels[0]){const sc=[...clubData.scorers].sort((a,b)=>Number(b.detail)-Number(a.detail));const max=Math.max(1,...sc.map(x=>Number(x.detail)||0));panels[0].innerHTML='<h3>🏆 Buteurs · '+esc(activeCareerName())+'</h3><p class="sub">Saison '+esc(selectedSeason.replace('-', '/'))+'</p><ol class="scorers">'+sc.map((x,i)=>`<li class="scorer"><span class="scorer-name"><b>${i+1}.</b> ${esc(x.player)}</span><span class="scorer-track"><span style="width:${Math.max(0,Math.min(100,(Number(x.detail)||0)/max*100))}%"></span></span><strong>${esc(x.detail)}</strong></li>`).join('')+'</ol>'}
+ if(panels[1])panels[1].innerHTML='<h3>🏥 Infirmerie</h3><ul>'+clubData.injuries.map(x=>`<li>${esc(x.player)} : ${esc(x.detail)} (${esc(x.status)})</li>`).join('')+'</ul><h3>🌍 Sélections</h3><ul>'+clubData.selections.map(x=>`<li>${esc(x.player)} : ${esc(x.detail)}</li>`).join('')+'</ul>';
+}
+function editMonthlyAward(){
+ const prev=monthlyAwards[selected]||{};
+ const player=prompt('Joueur du mois élu par les supporters ('+selected+') :',prev.player||'');
+ if(player===null)return;
+ if(!player.trim()){
+  if(prev.player&&confirm('Supprimer la distinction pour ce mois ?')){delete monthlyAwards[selected];persist();render()}
+  return;
+ }
+ const note=prompt('Commentaire facultatif (ex : ses performances du mois) :',prev.note||'');
+ if(note===null)return;
+ monthlyAwards[selected]={...prev,player:player.trim(),note:note.trim()};persist();render();
+}
+function addAwardImage(){
+ if(!monthlyAwards[selected]){alert('Désigne d’abord le joueur du mois.');return}
+ const input=document.createElement('input');input.type='file';input.accept='image/*';
+ input.onchange=async()=>{const file=input.files?.[0];if(!file)return;
+  if(file.size>1500000){alert('Image trop lourde (maximum 1,5 Mo).');return}
+  const reader=new FileReader();reader.onload=()=>{monthlyAwards[selected].image=reader.result;persist();render()};reader.readAsDataURL(file);
+ };input.click();
+}
+function showManager(){
+ const root=document.getElementById('managerContent');if(!root)return;
+ root.innerHTML=`<div class="manage-section"><h3>🏆 Distinctions · ${esc(selected)}</h3><p class="edit-note">Désigne toi-même le joueur du mois du club, présenté comme élu par les supporters. Aucun vote en ligne.</p><div class="editorbar"><button id="editMonthlyAward">🏆 ${monthlyAwards[selected]?'Modifier':'Désigner'} le joueur du mois</button><button id="awardImage">🖼️ Choisir une image</button></div></div><div class="manage-section"><h3>📊 Statistiques de la saison</h3><div class="manage-stats">${Object.entries({points:'Points',wins:'Victoires',draws:'Nuls',losses:'Défaites',goalsFor:'Buts marqués',goalsAgainst:'Buts encaissés'}).map(([k,label])=>`<label>${label}<input type="number" min="0" data-stat="${k}" value="${esc(clubData.stats[k])}"></label>`).join('')}</div><button id="saveStats">💾 Enregistrer les statistiques</button></div>`+Object.entries(sectionNames).map(([key,title])=>`<div class="manage-section"><h3>${title}</h3>${clubData[key].map((x,i)=>`<div class="manage-record"><div><strong>${esc(x.player)}</strong><small>${esc(x.detail)} · ${esc(x.status)}</small></div><div><button data-edit-record="${key}:${i}">Modifier</button><button data-delete-record="${key}:${i}">Supprimer</button></div></div>`).join('')}<button data-add-record="${key}">＋ Ajouter</button></div>`).join('');
+ document.getElementById('editMonthlyAward').onclick=editMonthlyAward;document.getElementById('awardImage').onclick=addAwardImage;
+ document.getElementById('saveStats').onclick=()=>{root.querySelectorAll('[data-stat]').forEach(el=>clubData.stats[el.dataset.stat]=el.value);persist();renderClub();alert('Statistiques enregistrées')};
+ root.querySelectorAll('[data-add-record]').forEach(b=>b.onclick=()=>editRecord(b.dataset.addRecord,-1));
+ root.querySelectorAll('[data-edit-record]').forEach(b=>b.onclick=()=>{const [key,index]=b.dataset.editRecord.split(':');editRecord(key,Number(index))});
+ root.querySelectorAll('[data-delete-record]').forEach(b=>b.onclick=()=>{const [key,index]=b.dataset.deleteRecord.split(':');if(confirm('Supprimer cette fiche ?')){clubData[key].splice(Number(index),1);persist();showManager();renderClub()}});
+}
+function editRecord(key,index){
+ const rec=index<0?{player:'',detail:'',status:''}:clubData[key][index];
+ const dlg=document.getElementById('editDialog');
+ document.getElementById('editTitle').textContent=(index<0?'Ajouter · ':'Modifier · ')+sectionNames[key];
+ document.getElementById('editFields').innerHTML=`<label>${key==='club'?'Rubrique':'Joueur / nom'}<input id="recPlayer" value="${esc(rec.player)}"></label><label>${key==='scorers'?'Nombre de buts':'Détails / durée / date / informations'}<textarea id="recDetail">${esc(rec.detail)}</textarea></label><label>Statut<input id="recStatus" value="${esc(rec.status)}" placeholder="Ex : Blessé, Rétabli, En cours..."></label>`;
+ editing={type:'record',key,index};dlg.showModal();
+}
+const oldSave=document.getElementById('saveEdit').onclick;
+document.getElementById('saveEdit').onclick=async()=>{
+ if(editing?.type==='record'){
+  const {key,index}=editing;const rec={player:document.getElementById('recPlayer').value.trim(),detail:document.getElementById('recDetail').value.trim(),status:document.getElementById('recStatus').value.trim()};
+  if(!rec.player){alert('Renseigne un nom.');return}
+  if(index<0)clubData[key].push(rec);else clubData[key][index]=rec;
+  persist();document.getElementById('editDialog').close();showManager();renderClub();return;
+ }
+ await oldSave();renderClub();
+};
+showManager();renderClub();
+const toolbar=document.createElement('div');toolbar.className='editorbar';toolbar.innerHTML='<button id="exportCareer">💾 Exporter ma sauvegarde</button><button id="importCareer">📂 Importer une sauvegarde</button><input id="importCareerFile" type="file" accept="application/json,.json" hidden><span class="edit-note">Modifications locales sur cet appareil. Sauvegarde régulièrement.</span>';
+document.getElementById('content').before(toolbar);
+document.getElementById('exportCareer').onclick=()=>downloadFile('footchronik_'+activeCareerName().toLowerCase().replace(/[^a-z0-9]+/g,'_')+'_sauvegarde.json',JSON.stringify({news:customNews,matchEdits,months,seasons,feedOrders,clubData,seasonData,selectedSeason,matches,monthlyAwards,mercatoDeals},null,2),'application/json');
+document.getElementById('importCareer').onclick=()=>document.getElementById('importCareerFile').click();
+document.getElementById('importCareerFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.news)||typeof data.matchEdits!=='object')throw Error('format');if(confirm('Remplacer les modifications locales par cette sauvegarde ?')){customNews=data.news;matchEdits=data.matchEdits;if(Array.isArray(data.months))months=data.months;if(Array.isArray(data.seasons))seasons=data.seasons;if(data.feedOrders)feedOrders=data.feedOrders;if(data.clubData)clubData=data.clubData;seasonData=data.seasonData||{};selectedSeason=data.selectedSeason||seasons[0];if(data.monthlyAwards)monthlyAwards=data.monthlyAwards;if(data.mercatoDeals)mercatoDeals=data.mercatoDeals;if(Array.isArray(data.matches))matches=data.matches;persist();render();renderClub();showManager()}}catch(err){alert('Sauvegarde non reconnue.')}};
+
+/* Centre de mercato indépendant, par carrière et par saison */
+let activeWindow='hiver';
+const mercato=document.createElement('section');
+mercato.id='mercato';
+mercato.className='mercato-panel';
+document.getElementById('manager').before(mercato);
+function mercatoKey(){return selectedSeason+'|'+activeWindow}
+function renderMercato(){
+ const records=mercatoDeals[mercatoKey()]||[];
+ mercato.innerHTML=`<div class="mercato-header"><div><div class="mercato-eyebrow">TRANSFERTS · ${esc(activeCareerName())}</div><h2>🔄 Mercato</h2><p>Saison ${esc(selectedSeason.replace('-','/'))} · Arrivées et départs</p></div></div>
+ <div class="mercato-switch" role="group" aria-label="Période de mercato"><button type="button" data-window="hiver" class="${activeWindow==='hiver'?'active':''}">❄️ Hivernal</button><button type="button" data-window="ete" class="${activeWindow==='ete'?'active':''}">☀️ Estival</button></div>
+ <div class="mercato-actions"><button type="button" id="addDeparture">＋ Ajouter un départ</button><button type="button" id="addArrival">＋ Ajouter une arrivée</button></div>
+ <div class="mercato-list">${records.length?records.map((r,i)=>`<article class="mercato-deal"><div class="mercato-deal-top"><span class="mercato-type ${r.type==='arrival'?'arrival':'departure'}">${r.type==='arrival'?'↙ ARRIVÉE':'↗ DÉPART'}</span><strong>${esc(r.player)}</strong></div><div class="mercato-route"><span>${esc(r.from||'Club non renseigné')}</span><span aria-hidden="true">→</span><span>${esc(r.to||'Club non renseigné')}</span></div><div class="mercato-bottom"><span>💶 ${esc(r.amount||'Montant non renseigné')}</span><div><button type="button" data-deal-edit="${i}">Modifier</button><button type="button" class="mercato-delete" data-deal-delete="${i}">Supprimer</button></div></div></article>`).join(''):'<p class="mercato-empty">Aucun transfert enregistré pour cette période.</p>'}</div>`;
+ mercato.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{activeWindow=b.dataset.window;renderMercato()});
+ document.getElementById('addDeparture').onclick=()=>editMercato('departure',-1);
+ document.getElementById('addArrival').onclick=()=>editMercato('arrival',-1);
+ mercato.querySelectorAll('[data-deal-edit]').forEach(b=>b.onclick=()=>editMercato(records[Number(b.dataset.dealEdit)].type,Number(b.dataset.dealEdit)));
+ mercato.querySelectorAll('[data-deal-delete]').forEach(b=>b.onclick=()=>{if(confirm('Supprimer ce transfert ?')){records.splice(Number(b.dataset.dealDelete),1);mercatoDeals[mercatoKey()]=records;persist();renderMercato()}});
+}
+function editMercato(type,index){
+ const key=mercatoKey(),records=mercatoDeals[key]||[];
+ const r=index<0?{type,player:'',from:type==='departure'?activeCareerName():'',to:type==='arrival'?activeCareerName():'',amount:''}:records[index];
+ const dialog=document.getElementById('mercatoDialog');
+ dialog.querySelector('h2').textContent=(index<0?'Ajouter':'Modifier')+(type==='arrival'?' une arrivée':' un départ');
+ dialog.querySelector('[name="player"]').value=r.player||'';
+ dialog.querySelector('[name="from"]').value=r.from||'';
+ dialog.querySelector('[name="to"]').value=r.to||'';
+ dialog.querySelector('[name="amount"]').value=r.amount||'';
+ dialog.querySelector('[name="type"]').value=type;
+ dialog.dataset.index=index;
+ dialog.showModal();
+}
+const mercatoDialog=document.createElement('dialog');mercatoDialog.id='mercatoDialog';mercatoDialog.className='mercato-dialog';
+mercatoDialog.innerHTML=`<form id="mercatoForm"><h2>Ajouter un transfert</h2><label>Nom du joueur<input name="player" required maxlength="120" placeholder="Ex. Jean Dupont"></label><label>Club de provenance<input name="from" required maxlength="120" placeholder="Club de départ"></label><label>Club de destination<input name="to" required maxlength="120" placeholder="Club d'arrivée"></label><label>Somme du transfert<input name="amount" maxlength="80" placeholder="Ex. 12 M€, libre, prêt"></label><input name="type" type="hidden"><div class="mercato-form-actions"><button type="button" id="cancelMercato">Annuler</button><button type="submit">Enregistrer</button></div></form>`;
+document.body.append(mercatoDialog);
+document.getElementById('cancelMercato').onclick=()=>mercatoDialog.close();
+document.getElementById('mercatoForm').onsubmit=e=>{
+ e.preventDefault();const f=e.currentTarget,player=f.elements.player.value.trim(),from=f.elements.from.value.trim(),to=f.elements.to.value.trim(),amount=f.elements.amount.value.trim(),type=f.elements.type.value;
+ if(!player||!from||!to)return;
+ const key=mercatoKey(),records=mercatoDeals[key]||[],index=Number(mercatoDialog.dataset.index),item={type,player,from,to,amount};
+ if(index<0)records.push(item);else records[index]=item;
+ mercatoDeals[key]=records;persist();mercatoDialog.close();renderMercato();
+};
+const previousRenderMercatoHost=render;
+render=function(){previousRenderMercatoHost();renderMercato()};
+renderMercato();
+
+render();
+</script>
+<script>
+(function(){
+ const hero=document.querySelector('.hero');
+ const links=document.createElement('nav');links.className='site-shortcuts';links.setAttribute('aria-label','Accès rapides');
+ links.innerHTML='<button type="button" id="openMercato">🔄 Mercato</button><button type="button" id="openFeed">📰 Fil de saison</button><a href="#manager">⚙️ Gestion du club</a><a href="#club-overview">📊 Effectif et statistiques</a>';
+ hero.after(links);
+ document.getElementById('openMercato').onclick=()=>{document.body.classList.add('mercato-page');window.scrollTo({top:0,behavior:'smooth'})};
+ document.getElementById('openFeed').onclick=()=>{document.body.classList.remove('mercato-page');window.scrollTo({top:0,behavior:'smooth'})};
+ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mercato-page')));
+ const overview=document.querySelector('.two');if(overview)overview.id='club-overview';
+ const manager=document.getElementById('manager');const content=document.getElementById('content');
+ if(manager&&content)content.after(manager);
+ const toolbar=document.querySelector('#exportCareer')?.parentElement;if(toolbar&&manager)manager.after(toolbar);
+ function collapseManagerSections(){
+  document.querySelectorAll('#managerContent .manage-section').forEach((el,i)=>{
+   if(el.tagName.toLowerCase()==='details')return;
+   const details=document.createElement('details');details.className=el.className;
+   if(i===0)details.open=true;
+   const heading=el.querySelector('h3');const summary=document.createElement('summary');summary.textContent=heading?.textContent||'Rubrique';
+   details.append(summary);if(heading)heading.remove();
+   while(el.firstChild)details.append(el.firstChild);
+   el.replaceWith(details);
+  });
+ }
+ collapseManagerSections();
+ const observer=new MutationObserver(()=>{observer.disconnect();collapseManagerSections();observer.observe(document.getElementById('managerContent'),{childList:true})});
+ const target=document.getElementById('managerContent');if(target)observer.observe(target,{childList:true});
+ const toggle=document.getElementById('managerToggle');
+ document.querySelectorAll('a[href="#manager"]').forEach(a=>a.addEventListener('click',()=>{if(toggle)toggle.open=true}));
+})();
+</script>
+
+<div id="fc-home" hidden><div class="fc-shell">
+<div class="fc-brand">FOOT<span>CHRONIK</span></div>
+<p class="fc-intro">Toutes tes carrières, toutes tes saisons, une seule histoire à suivre. ⚽</p>
+<h2>Mes carrières</h2><div id="fc-cards" class="fc-cards"></div>
+<p style="color:#a99ac3;font-size:13px;margin-top:24px">Les données restent sur cet appareil. Exporte régulièrement tes sauvegardes.</p>
+</div></div>
+<script>
+(function(){
+const K='footchronik-careers-v4-clean',A='footchronik-active-v4-clean',O='footchronik-editor-v4-clean';
+const home=document.getElementById('fc-home'),wrapper=document.querySelector('.wrap');
+const bar=document.createElement('div');bar.className='fc-topbar';
+bar.innerHTML='<strong>⚽ FOOTCHRONIK <span id="fc-current"></span></strong><button id="fc-back">⌂ Mes carrières</button>';
+document.body.insertBefore(bar,wrapper);
+function profiles(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}}
+function saveProfiles(p){localStorage.setItem(K,JSON.stringify(p))}
+function snapshot(){try{if(!home.hidden)return;persist()}catch(e){}}
+function openHome(){sessionStorage.removeItem('fc-entered-v4-clean');snapshot();bar.hidden=true;wrapper.hidden=true;home.hidden=false;paint()}
+function openCareer(id){snapshot();localStorage.setItem(A,id);location.reload()}
+function blankData(name,coach,y){
+ const start=y+'-'+(y+1);
+ const monthIds=Array.from({length:12},(_,i)=>{const year=i<6?y:y+1,month=(i+6)%12+1;return `${year}-${String(month).padStart(2,'0')}`});
+ return JSON.stringify({news:[],matchEdits:{},months:monthIds.map(m=>[m,new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(new Date(m+'-01'))]),seasons:[start],feedOrders:{},monthlyAwards:{},matches:[],clubData:{stats:{points:'0',wins:'0',draws:'0',losses:'0',goalsFor:'0',goalsAgainst:'0'},injuries:[],squad:[],transfers:[],contracts:[],selections:[],scorers:[],club:[{player:'Entraîneur',detail:coach,status:'Staff'},{player:'Club',detail:name,status:'Club'}]}})
+}
+function paint(){
+ const root=document.getElementById('fc-cards');root.replaceChildren();
+ for(const p of profiles()){
+  const card=document.createElement('div');card.className='fc-card';
+  const h=document.createElement('h3');h.textContent='⚽ '+p.name;
+  const desc=document.createElement('p');desc.textContent='Entraîneur : '+(p.coach||'À définir');
+  const open=document.createElement('button');open.textContent='Ouvrir la carrière';open.onclick=()=>openCareer(p.id);
+  const del=document.createElement('button');del.className='fc-delete';del.textContent='Supprimer la carrière';del.onclick=()=>{
+   if(!confirm('Supprimer définitivement la carrière « '+p.name+' » de cet appareil ? Exporte une sauvegarde avant si tu veux la conserver.'))return;
+   const next=profiles().filter(x=>x.id!==p.id);saveProfiles(next);
+   if(localStorage.getItem(A)===p.id)localStorage.setItem(A,'');
+   paint();
+  };
+  card.append(h,desc,open,del);root.append(card);
+ }
+ const add=document.createElement('div');add.className='fc-card fc-add';
+ add.innerHTML='<h3>＋ Nouvelle carrière</h3><p>Créer un nouveau club, avec ses saisons et ses données indépendantes.</p>';
+ const btn=document.createElement('button');btn.textContent='Créer une carrière';btn.onclick=()=>{
+  const name=prompt('Nom du club :');if(!name||!name.trim())return;
+  const coach=prompt('Nom de l’entraîneur :')||'À définir';
+  const league=prompt('Nom du championnat :','')||'Championnat';
+  const year=prompt('Année de début de saison :',String(new Date().getFullYear()));if(year===null||!/^20\d{2}$/.test(year)){alert('Année invalide');return}
+  const color=prompt('Couleur du club (code hexadécimal) :','#166534')||'#166534';
+  const p=profiles(),id='career-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+  p.push({id,name:name.trim(),coach:coach.trim(),league,color,data:blankData(name.trim(),coach.trim(),Number(year))});
+  saveProfiles(p);openCareer(id);
+ };
+ add.append(btn);root.append(add);
+}
+document.getElementById('fc-back').onclick=openHome;
+const current=profiles().find(p=>p.id===localStorage.getItem(A));
+document.getElementById('fc-current').textContent='· '+(current?.name||'Carrière');
+const subtitle=document.querySelector('header .sub');if(subtitle)subtitle.textContent=(current?.coach||'Entraîneur')+' · '+(current?.name||'Club');
+const hero=document.querySelector('.hero h1');if(hero&&current)hero.textContent='Bienvenue · '+current.name+' ⚽';
+if(current){
+ const stat=document.querySelector('.stats .stat small');if(stat)stat.textContent='Points · '+(current.league||'Championnat');
+ if(/^#[0-9a-f]{6}$/i.test(current.color||'')){document.querySelector('.hero').style.background='linear-gradient(120deg,#14271b,'+current.color+')'}
+ const logoInput=document.createElement('input');logoInput.type='file';logoInput.accept='image/*';logoInput.hidden=true;document.body.append(logoInput);
+ const logoButton=document.createElement('button');logoButton.textContent='Logo du club';logoButton.onclick=()=>logoInput.click();bar.append(logoButton);
+ function displayLogo(src){if(!src)return;let img=document.getElementById('clubLogo');if(!img){img=document.createElement('img');img.id='clubLogo';img.alt='Logo du club';img.style.cssText='width:64px;height:64px;object-fit:contain;display:block';hero.before(img)}img.src=src}
+ displayLogo(current.logo);logoInput.onchange=()=>{const f=logoInput.files[0];if(!f||f.size>300000){alert('Image de 300 Ko maximum');return}const r=new FileReader();r.onload=()=>{try{const all=profiles();all.find(p=>p.id===current.id).logo=r.result;saveProfiles(all);displayLogo(r.result)}catch(e){alert('Stockage saturé')}};r.readAsDataURL(f)};
+ const t=document.querySelector('.hero p');if(t)t.textContent='Construis ta carrière : matchs, actualités, infirmerie et mercato.';
+}
+if(!current||!sessionStorage.getItem('fc-entered-v4-clean')){openHome()}else{home.hidden=true;wrapper.hidden=false;bar.hidden=false}
+const originalOpen=openCareer;
+openCareer=function(id){sessionStorage.setItem('fc-entered-v4-clean','1');originalOpen(id)};
+})();
+</script>
+</body></html>
