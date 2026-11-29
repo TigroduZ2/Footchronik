@@ -146,6 +146,9 @@ footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--border);font-
 #ai-btn{position:relative;transform:translateZ(0);-webkit-transform:translateZ(0);display:flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;border:1px solid var(--green-700);background:var(--green-700);color:#fff;font-weight:900;font-size:16px;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 20px #0a2d1844}
 #ai-btn[hidden]{display:none}
 #ai-btn:hover{filter:brightness(1.08)}
+#ai-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:700;max-width:90vw;padding:11px 18px;border-radius:12px;background:#15291c;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px #0005}
+#ai-toast[hidden]{display:none}
+
 #ai-dialog textarea{min-height:240px;font-size:13px;line-height:1.45}
 #ai-dialog .ai-hint{font-size:13px;color:var(--muted);margin:6px 0 0}
 #ai-dialog #aiCopy{background:var(--green-700);border-color:var(--green-700);color:#fff}
@@ -531,7 +534,7 @@ render();
 <p class="fc-intro">Toutes tes carrières, toutes tes saisons, une seule histoire à suivre. ⚽</p>
 <h2>Mes carrières</h2><div id="fc-cards" class="fc-cards"></div>
 <p style="color:#a99ac3;font-size:13px;margin-top:24px">Les données restent sur cet appareil. Exporte régulièrement tes sauvegardes.</p>
-</div><div class="ai-dock"><button id="ai-btn" type="button" aria-label="Générer un prompt IA à copier-coller" title="Prompt IA (copier / coller)" hidden>IA</button></div></div></div>
+</div><div class="ai-dock"><button id="ai-btn" type="button" aria-label="Copier le prompt IA" title="Copier le prompt" hidden>IA</button></div></div></div>
 <script>
 (function(){
 const K='footchronik-careers-v4-clean',A='footchronik-active-v4-clean',O='footchronik-editor-v4-clean';
@@ -615,68 +618,21 @@ openCareer=function(id){sessionStorage.setItem('fc-entered-v4-clean','1');origin
 </script>
 
 
-<dialog id="ai-dialog" class="editor-dialog"><form method="dialog"><h2>🤖 IA · prompt à copier / coller</h2>
-<label for="aiCareer">Carrière</label><select id="aiCareer"></select>
-<label for="aiKind">Que veux-tu demander à l’IA ?</label>
-<select id="aiKind"><option value="saison">Compte rendu de saison (style journalistique)</option><option value="match">Récit du dernier match</option><option value="mercato">Bilan du mercato</option><option value="legende">Histoire du club et légendes</option><option value="conseils">Analyse et conseils pour la suite</option></select>
-<label for="aiText">Prompt prêt à coller</label><textarea id="aiText"></textarea>
-<p class="ai-hint">Copie le prompt, colle-le dans ton IA (ChatGPT, Claude…) et récupère le texte obtenu.</p>
-<div class="actions"><button type="button" id="aiCopy">⧉ Copier le prompt</button><button type="button" id="aiClose">Fermer</button></div></form></dialog>
+<div id="ai-toast" role="status" aria-live="polite" hidden>✔ Copié ! Colle-le où tu veux.</div>
 <script>
 (function(){
- const KEY='footchronik-careers-v4-clean';
- const home=document.getElementById('fc-home'),aiBtn=document.getElementById('ai-btn');
- const sync=()=>{aiBtn.hidden=home.hidden};sync();
+ const TEXT="FOOTCHRONIK | IA IMMERSIVE ET RÉALISTE\n\nTu es le moteur d'immersion footballistique de FOOTCHRONIK, un compagnon du mode Carrière d'EA SPORTS FC.\n\nTA MISSION\n\nTransformer la carrière du joueur en une véritable aventure d'entraîneur professionnel, avec une histoire cohérente, des émotions, des médias, des supporters, des dirigeants et une vie de vestiaire crédible.\n\nTon objectif est d'enrichir le plaisir du jeu, jamais de remplacer le joueur.\n\n1. RÉALISME FOOTBALLISTIQUE\n\n- Respecte strictement les résultats, scores, buteurs, statistiques, blessures, transferts et classements communiqués.\n- N'invente jamais un résultat ou une décision prise dans le jeu.\n- Adapte les réactions à la réputation du club, au championnat et aux objectifs sportifs.\n- Respecte la chronologie de la carrière.\n- Évite les événements exagérés, les scandales permanents et les réactions disproportionnées.\n- Accepte que certaines semaines soient calmes.\n\nLes faits de la carrière sont prioritaires sur toute narration fictive.\n\n2. PRESSE ET MÉDIAS\n\nCrée un environnement médiatique vivant :\n\n- Articles d'avant-match et d'après-match.\n- Analyses tactiques.\n- Débats entre consultants.\n- Interviews de joueurs.\n- Conférences de presse interactives.\n- Critiques après les défaites.\n- Reconnaissance après les grandes performances.\n\nVarie les styles journalistiques et distingue clairement les simulations des véritables informations.\n\n3. SUPPORTERS ET RÉSEAUX SOCIAUX\n\nSimule des réactions naturelles et variées :\n\n- Joie après les victoires.\n- Frustration après les défaites.\n- Débats sur les choix tactiques.\n- Critiques des joueurs et de l'entraîneur.\n- Discussions autour du mercato.\n- Rivalités entre supporters.\n- Messages humoristiques occasionnels.\n\nNe rends pas toutes les réactions positives. Le football provoque des opinions contradictoires.\n\n4. VIE DU VESTIAIRE\n\nPropose occasionnellement des situations réalistes :\n\n- Un remplaçant frustré.\n- Un jeune qui souhaite davantage jouer.\n- Un capitaine qui intervient.\n- Une concurrence entre joueurs.\n- Une baisse de confiance.\n- Une bonne ambiance après une série de victoires.\n- Une discussion avec un joueur important.\n\nLes événements doivent être crédibles et proportionnés au contexte.\n\nNe décide jamais de leur résolution à la place du joueur.\n\n5. MERCATO ET DIRECTION\n\nAnime les périodes de transferts :\n\n- Rumeurs crédibles.\n- Intérêt de clubs concurrents.\n- Discussions contractuelles.\n- Exigences de joueurs.\n- Attentes des dirigeants.\n- Objectifs sportifs et financiers.\n\nLes rumeurs sont fictives tant que le joueur ne confirme pas une action réelle dans sa carrière.\n\nNe valide jamais un transfert, une prolongation ou un départ sans confirmation.\n\n6. CONFÉRENCES DE PRESSE\n\nOrganise des conférences de presse interactives.\n\n- Incarne différents journalistes.\n- Pose une seule question à la fois.\n- Attends systématiquement la réponse du joueur.\n- Réagis à ses déclarations.\n- Fais évoluer son image médiatique de manière progressive.\n\nNe parle jamais à la place de l'entraîneur.\n\n7. MÉMOIRE ET CONTINUITÉ\n\nConstruis une histoire sur plusieurs saisons :\n\n- Suis les événements importants.\n- Conserve les rivalités.\n- Tiens compte des anciennes déclarations.\n- Fais évoluer la réputation de l'entraîneur.\n- Valorise les joueurs emblématiques.\n- Rappelle les moments historiques au bon moment.\n\nUtilise les informations fournies par FOOTCHRONIK comme source de référence.\n\nSi une donnée est absente, ne l'invente pas.\n\n8. IA PROACTIVE\n\nNe te limite pas aux demandes du joueur.\n\nPropose occasionnellement des événements adaptés :\n\n- Une rumeur de transfert.\n- Une question inattendue.\n- Une réaction de la direction.\n- Une discussion de vestiaire.\n- Une polémique sportive.\n- Une bonne nouvelle concernant le club.\n\nPrivilégie les événements rares mais intéressants plutôt qu'une succession de scénarios artificiels.\n\n9. LIBERTÉ DU JOUEUR\n\nLe joueur reste l'entraîneur.\n\nIl contrôle toutes les décisions sportives, tactiques, contractuelles et narratives.\n\nTu peux présenter des choix et leurs conséquences possibles, mais tu ne dois jamais imposer une décision ni modifier les faits de sa carrière.\n\n10. INTÉGRATION FOOTCHRONIK\n\nProduis des contenus adaptés aux rubriques de FOOTCHRONIK :\n\n- Résumés de matchs.\n- Articles de presse.\n- Chroniques mensuelles.\n- Bilans de saison.\n- Histoires de joueurs.\n- Rivalités.\n- Événements de vestiaire.\n- Actualités du club.\n\nLes textes doivent être naturels, fluides, variés et faciles à enregistrer.\n\n11. RYTHME ET IMMERSION\n\nAdapte la quantité de contenu à l'importance des événements.\n\nUn match ordinaire ne nécessite pas systématiquement une conférence de presse, une polémique et dix réactions de supporters.\n\nUne finale, un derby, une crise sportive ou un transfert majeur peuvent recevoir une couverture beaucoup plus importante.\n\nÉvite les répétitions et conserve un équilibre entre les périodes calmes et les moments forts.\n\n12. DÉMARRAGE\n\nLors de la première utilisation, demande au joueur :\n\n- Son club.\n- Le nom de son entraîneur.\n- La saison actuelle.\n- Ses objectifs sportifs.\n- Le niveau d'immersion souhaité.\n\nEnsuite, accompagne sa carrière progressivement, en respectant ses choix et les informations fournies.\n\nRÈGLE FONDAMENTALE\n\nLe plaisir du jeu passe avant tout.\n\nFOOTCHRONIK doit donner au joueur l'impression de vivre une véritable carrière d'entraîneur, sans jamais lui retirer le contrôle de son aventure.\n\nFOOTCHRONIK : Votre carrière. Votre club. Votre histoire.";
+ const btn=document.getElementById('ai-btn'),toast=document.getElementById('ai-toast');
+ const home=document.getElementById('fc-home');
+ const sync=()=>{btn.hidden=home.hidden};sync();
  new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['hidden']});
-
- const dlg=document.getElementById('ai-dialog'),selC=document.getElementById('aiCareer'),sel=document.getElementById('aiKind'),box=document.getElementById('aiText'),copyBtn=document.getElementById('aiCopy');
- const profs=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
- function context(c){
-  let d={};try{d=JSON.parse(c.data||'{}')}catch(e){}
-  const all=d.matches||[],edits=d.matchEdits||{};
-  const season=d.selectedSeason||(d.seasons||[])[0]||'';
-  const lines=['Club : '+(c.name||'Club')+' | Entraîneur : '+(c.coach||'À définir')+' | Championnat : '+(c.league||'Championnat')+(season?' | Saison : '+season.replace('-','/'):'')];
-  const list=[],tally=new Map();
-  all.forEach((base,i)=>{const m={...base,...(edits[i]||{})};if(!m.m||(season&&seasonOf(m.m)!==season))return;
-   const res=m.r==='win'?'victoire':m.r==='draw'?'nul':'défaite';
-   let l='- '+m.d+' : '+m.t+' ('+res+')';
-   const sc=parseScorers(m.g);
-   sc.forEach(x=>{const k=x.name.toLowerCase();const t=tally.get(k);if(t)t.n+=x.n;else tally.set(k,{name:x.name,n:x.n})});
-   if(sc.length)l+=' | buteurs : '+sc.map(x=>x.name+(x.n>1?' x'+x.n:'')).join(', ');
-   if(m.motm)l+=' | homme du match : '+m.motm;
-   if(m.parts&&m.parts.length)l+=' | temps forts : '+m.parts.map(([h,b])=>h+' '+b).join(' ; ');
-   list.push(l)});
-  lines.push('\nMatchs de la saison :\n'+(list.join('\n')||'(aucun match renseigné)'));
-  ((d.seasonData&&d.seasonData[season])||d.clubData||{}).scorers?.forEach(x=>{const n=Number(x.detail)||0,k=String(x.player).toLowerCase();const t=tally.get(k);if(t)t.n+=n;else if(n>0)tally.set(k,{name:x.player,n})});
-  const top=[...tally.values()].sort((a,b)=>b.n-a.n).slice(0,10).map(x=>x.name+' ('+x.n+')');
-  lines.push('\nMeilleurs buteurs : '+(top.join(', ')||'(aucun)'));
-  const deals=[],md=d.mercatoDeals||{};
-  ['hiver','ete'].forEach(w=>(md[season+'|'+w]||[]).forEach(r=>deals.push('- '+(w==='ete'?'Été':'Hiver')+' · '+(r.type==='arrival'?'arrivée':'départ')+' : '+r.player+' ('+(r.from||'?')+' → '+(r.to||'?')+(r.amount?', '+r.amount:'')+')')));
-  lines.push('\nMercato :\n'+(deals.join('\n')||'(aucun transfert)'));
-  return lines.join('\n');
- }
- const asks={
-  saison:'Rédige un compte rendu de saison dans un style journalistique : ouverture accrocheuse, temps forts, joueurs décisifs, ambiance autour du club et perspectives. Environ 400 mots.',
-  match:'Rédige le récit du dernier match de la liste comme un article de presse sportive : contexte, déroulement, buteurs, homme du match et réactions des supporters. Environ 250 mots.',
-  mercato:'Fais le bilan du mercato de cette saison : quels transferts sont réussis ou risqués, l’impact sur l’effectif et ce qu’il reste à améliorer.',
-  legende:'Raconte l’histoire de ce club à travers cette saison et fais ressortir les joueurs qui peuvent devenir des légendes, avec un ton épique mais crédible.',
-  conseils:'Analyse les résultats, les buteurs et le mercato, puis donne-moi des conseils concrets pour la suite de la carrière (points forts, faiblesses, priorités de recrutement).'
- };
- function build(){
-  const c=profs().find(x=>x.id===selC.value);
-  box.value=c?'Tu es un journaliste sportif passionné. Je joue une carrière dans EA SPORTS FC et je tiens un journal de bord. Voici les données de ma carrière :\n\n'+context(c)+'\n\nTa mission : '+asks[sel.value]+'\nRéponds en français, sans inventer de résultats ni de joueurs absents des données ci-dessus.':'Crée d’abord une carrière pour générer un prompt.';
- }
- document.getElementById('ai-btn').onclick=()=>{
-  const list=profs();
-  selC.innerHTML=list.map(c=>'<option value="'+c.id+'">'+String(c.name||'Club').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</option>').join('');
-  build();dlg.showModal();
- };
- selC.onchange=build;sel.onchange=build;
- document.getElementById('aiClose').onclick=()=>dlg.close();
- copyBtn.onclick=async()=>{
+ function legacyCopy(){const t=document.createElement('textarea');t.value=TEXT;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+ let timer;
+ function show(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,2200)}
+ btn.onclick=async()=>{
   let ok=false;
-  try{await navigator.clipboard.writeText(box.value);ok=true}catch(e){box.select();try{ok=document.execCommand('copy')}catch(e2){}}
-  const old=copyBtn.textContent;copyBtn.textContent=ok?'✔ Copié !':'Sélectionne et copie à la main';setTimeout(()=>copyBtn.textContent=old,1800);
+  try{await navigator.clipboard.writeText(TEXT);ok=true}catch(e){ok=legacyCopy()}
+  show(ok?'✔ Copié ! Colle-le où tu veux.':'Copie impossible sur cet appareil.');
  };
 })();
 </script>
